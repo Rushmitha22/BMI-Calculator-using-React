@@ -66,13 +66,312 @@ Create routing structure with react-router-dom:
 <li>Add styling using CSS or Tailwind.</li>
 
 ## PROGRAM
+App.jsx
 
+```
+
+import React, { useState } from "react";
+import "./App.css";
+
+function App() {
+  const [height, setHeight] = useState("");
+  const [weight, setWeight] = useState("");
+  const [bmi, setBmi] = useState(null);
+  const [category, setCategory] = useState("");
+
+  const calculateBMI = () => {
+    if (!height || !weight || height <= 0 || weight <= 0) {
+      alert("Please enter valid height and weight!");
+      return;
+    }
+
+    const heightInMeters = height / 100;
+    const result = weight / (heightInMeters * heightInMeters);
+
+    setBmi(result.toFixed(1));
+
+    if (result < 18.5) {
+      setCategory("Underweight");
+    } else if (result < 25) {
+      setCategory("Normal Weight");
+    } else if (result < 30) {
+      setCategory("Overweight");
+    } else {
+      setCategory("Obese");
+    }
+  };
+
+  const reset = () => {
+    setHeight("");
+    setWeight("");
+    setBmi(null);
+    setCategory("");
+  };
+
+  return (
+    <div className="page">
+      <div className="calculator">
+        <div className="icon">♡</div>
+
+        <h1>BMI Calculator</h1>
+        <p className="subtitle">
+          Know your body. Understand your health.
+        </p>
+
+        <div className="input-group">
+          <label>Height (cm)</label>
+          <input
+            type="number"
+            placeholder="Enter your height"
+            value={height}
+            onChange={(e) => setHeight(e.target.value)}
+          />
+        </div>
+
+        <div className="input-group">
+          <label>Weight (kg)</label>
+          <input
+            type="number"
+            placeholder="Enter your weight"
+            value={weight}
+            onChange={(e) => setWeight(e.target.value)}
+          />
+        </div>
+
+        <button className="calculate-btn" onClick={calculateBMI}>
+          Calculate BMI
+        </button>
+
+        <button className="reset-btn" onClick={reset}>
+          Reset
+        </button>
+
+        {bmi !== null && (
+          <div className="result">
+            <p>Your BMI Result</p>
+            <h2>{bmi}</h2>
+            <h3>{category}</h3>
+          </div>
+        )}
+
+        <div className="footer">
+          Made with care ♡
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default App;
+```
+
+App.css
+
+```
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+}
+
+#root {
+  max-width: none;
+  text-align: initial;
+}
+
+.page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background: linear-gradient(
+    135deg,
+    #f8d8c9,
+    #f5c5b9,
+    #fce9d9
+  );
+}
+
+.calculator {
+  width: 390px;
+  background: #fffaf5;
+  padding: 40px 35px;
+  border-radius: 28px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.8);
+  box-shadow: 0 20px 50px rgba(151, 91, 74, 0.16);
+}
+
+.icon {
+  width: 74px;
+  height: 74px;
+  background: #f9e3d9;
+  color: #c87969;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 38px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  margin: 0 auto 22px;
+  border: 1px solid #f1cfc2;
+}
+
+.calculator h1 {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: 42px;
+  font-weight: 600;
+  color: #754d45;
+  letter-spacing: -1px;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.subtitle {
+  color: #ad8980;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+.input-group {
+  text-align: left;
+  margin-bottom: 22px;
+}
+
+.input-group label {
+  display: block;
+  color: #845b51;
+  font-weight: 600;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #efd8cf;
+  border-radius: 12px;
+  outline: none;
+  font-size: 14px;
+  background: #fff4ee;
+  color: #754d45;
+  transition: 0.3s;
+}
+
+.input-group input::placeholder {
+  color: #c6a69c;
+}
+
+.input-group input:focus {
+  border-color: #d58e7e;
+  box-shadow: 0 0 0 3px rgba(213, 142, 126, 0.12);
+}
+
+.calculate-btn,
+.reset-btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.calculate-btn {
+  background: linear-gradient(120deg, #d98f7d, #bd6f62);
+  color: white;
+  margin-top: 7px;
+  box-shadow: 0 7px 17px rgba(189, 111, 98, 0.2);
+}
+
+.calculate-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(189, 111, 98, 0.3);
+}
+
+.reset-btn {
+  background: #f7e9e2;
+  color: #a76d62;
+  margin-top: 13px;
+}
+
+.reset-btn:hover {
+  background: #f0d9cf;
+}
+
+.result {
+  margin-top: 26px;
+  padding: 24px;
+  background: linear-gradient(135deg, #fcece4, #f9e1d8);
+  border-radius: 18px;
+  border: 1px solid #f2d5ca;
+}
+
+.result p {
+  color: #a77b70;
+  font-size: 13px;
+}
+
+.result h2 {
+  color: #bd7163;
+  font-family: 'Playfair Display', serif;
+  font-size: 44px;
+  margin: 10px 0;
+}
+
+.result h3 {
+  color: #87564e;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.footer {
+  margin-top: 27px;
+  color: #bd9a90;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+}
+
+@media (max-width: 450px) {
+  .calculator {
+    width: 100%;
+    padding: 32px 23px;
+  }
+
+  h1 {
+    font-size: 27px;
+  }
+}
+
+```
 
 
 ## OUTPUT
 
-
-
+![alt text](<Screenshot 2026-12-05 194243.png>)
+![alt text](<Screenshot 2026-12-05 195357.png>)
+![alt text](<Screenshot 2026-12-05 195432.png>)
 
 ## RESULT
 The BMI Calculator successfully takes user input for height and weight, performs the BMI calculation in real-time using React state and event handling, and displays the BMI value along with the corresponding health category.
